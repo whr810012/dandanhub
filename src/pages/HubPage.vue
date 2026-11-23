@@ -40,7 +40,7 @@ const products = [
     href: '/caption/',
     eyebrow: 'SOCIAL COPY ASSISTANT',
     title: '蛋蛋文案 Caption',
-    description: '上传图片或视频，用你的方舟 Key 一键生成小红书、抖音、朋友圈三套可直接发布的文案。',
+    description: '上传图片或视频，用你的 OpenAI 兼容 Key 一键生成小红书、抖音、朋友圈三套可直接发布的文案。',
     tags: ['图/视频理解', '三平台文案', 'BYOK'],
     action: '打开蛋蛋文案',
   },
