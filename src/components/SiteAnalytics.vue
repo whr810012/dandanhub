@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
+import { hardenHistoryUrlForUstat } from '@/utils/ustatHistoryGuard'
 
 /** Hub 根站；下载页单独记到蛋蛋便签站点 */
 const HUB_USTAT_SRC =
@@ -19,6 +20,21 @@ function resolveScriptSrc(path: string): string | undefined {
   return path === '/toolbox' || path.startsWith('/toolbox/') ? NOTE_USTAT_SRC : HUB_USTAT_SRC
 }
 
+function attachScript(src: string) {
+  const existing = document.querySelector<HTMLScriptElement>(`script[src="${src}"]`)
+  if (existing) {
+    hardenHistoryUrlForUstat()
+    scriptEl = existing
+    return
+  }
+
+  scriptEl = document.createElement('script')
+  scriptEl.async = true
+  scriptEl.src = src
+  scriptEl.addEventListener('load', () => hardenHistoryUrlForUstat(), { once: true })
+  document.head.appendChild(scriptEl)
+}
+
 function ensureScript(src: string | undefined) {
   if (typeof document === 'undefined') return
   if (!src) {
@@ -28,16 +44,13 @@ function ensureScript(src: string | undefined) {
   }
   if (scriptEl?.src === src) return
   scriptEl?.remove()
-  scriptEl = document.createElement('script')
-  scriptEl.async = true
-  scriptEl.src = src
-  document.head.appendChild(scriptEl)
+  attachScript(src)
 }
 
 watchEffect((onCleanup) => {
   ensureScript(resolveScriptSrc(route.path))
   onCleanup(() => {
-    scriptEl?.remove()
+    // 不移除已注入的统计脚本，避免路由切换时重复加载；仅清本地引用
     scriptEl = null
   })
 })
