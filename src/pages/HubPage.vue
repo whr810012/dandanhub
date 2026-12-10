@@ -36,6 +36,16 @@ const products = [
   },
   {
     number: '04',
+    className: 'convert',
+    href: '/convert/',
+    eyebrow: 'LOCAL FILE CONVERT',
+    title: '文件转换 Convert',
+    description: '在浏览器本地转换并压缩图片、视频、音频与 PDF：转格式、压小、GIF↔MP4、PDF 拆页与合图。',
+    tags: ['图 / 视频 / 音频 / PDF', '本地处理', '压小与转格式'],
+    action: '打开文件转换',
+  },
+  {
+    number: '05',
     className: 'caption',
     href: '/caption/',
     eyebrow: 'SOCIAL COPY ASSISTANT',
@@ -45,7 +55,7 @@ const products = [
     action: '打开蛋蛋文案',
   },
   {
-    number: '05',
+    number: '06',
     className: 'danui',
     href: '/dan-ui/',
     eyebrow: 'VUE 3 COMPONENT LIBRARY',
@@ -70,6 +80,7 @@ const products = [
         <a href="/pindou/">拼豆工坊</a>
         <router-link to="/toolbox">工具箱</router-link>
         <a href="/watermark/">加水印</a>
+        <a href="/convert/">文件转换</a>
         <a href="/caption/">蛋蛋文案</a>
         <a href="/dan-ui/">dan-ui</a>
       </nav>
@@ -95,7 +106,7 @@ const products = [
       <section id="products" class="products">
         <div class="section-head">
           <div><p>PRODUCTS / 01</p><h2>正在发光的产品</h2></div>
-          <span>5 个产品 · 持续孵化中</span>
+          <span>6 个产品 · 持续孵化中</span>
         </div>
         <div class="product-grid">
           <a
@@ -115,6 +126,9 @@ const products = [
               </div>
               <div v-else-if="product.className === 'caption'" class="caption-sheet">
                 <b>小红书</b><b>抖音</b><b>朋友圈</b>
+              </div>
+              <div v-else-if="product.className === 'convert'" class="convert-panel">
+                <span class="convert-panel__icon" /><strong>JPG</strong><i>→</i><strong>WebP</strong>
               </div>
               <div v-else-if="product.className === 'danui'" class="danui-kit">
                 <i class="btn" /><i class="field" /><i class="chip" /><i class="chip chip--accent" />
@@ -317,6 +331,7 @@ footer {
 .product-card--pindou { background: linear-gradient(160deg, #f2f4ff, #dfe4ff 48%, #fffaf4); }
 .product-card--toolbox { background: linear-gradient(160deg, #fff9eb, #f9ead9 46%, #fff); }
 .product-card--watermark { background: linear-gradient(160deg, #eef3ff, #dce6ff 46%, #f6f8ee); }
+.product-card--convert { background: linear-gradient(160deg, #1a1a1a, #111 48%, #2a2a2a); color: #f5f5f5; }
 .product-card--caption { background: linear-gradient(160deg, #fff9e8, #f3ecd0 46%, #e8f4ff); }
 .product-card--danui { background: linear-gradient(160deg, #eef1ff, #d8dff8 46%, #fff8ef); }
 .card-top { position: absolute; inset: 18px 18px auto; z-index: 2; display: flex; justify-content: space-between; font: 800 11px $hub-font-display; }
@@ -333,6 +348,39 @@ footer {
 .note-window strong { position: absolute; right: 20px; bottom: 20px; color: #43805b; }
 .window-bar { position: absolute; inset: 0 0 auto; height: 36px; border-bottom: 1px solid #eee; }
 .card-art--watermark { background: #173e9b; }
+.card-art--convert { background: #0a0a0a; }
+.convert-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 220px;
+  height: 120px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  background: #161616;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  transform: rotate(-3deg);
+  color: #f5f5f5;
+  font: 800 15px $hub-font-display;
+  letter-spacing: -0.03em;
+}
+.convert-panel__icon {
+  width: 28px;
+  height: 28px;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, transparent 40%, #fff 40% 45%, transparent 45%),
+    linear-gradient(45deg, transparent 40%, #fff 40% 45%, transparent 45%);
+  background-size: 8px 8px;
+}
+.convert-panel i { color: rgba(255, 255, 255, 0.55); font-style: normal; font-weight: 700; }
+.product-card--convert .state { background: rgba(255, 255, 255, 0.12); color: #f5f5f5; }
+.product-card--convert .card-body p,
+.product-card--convert .eyebrow,
+.product-card--convert ul li { color: rgba(245, 245, 245, 0.72); }
+.product-card--convert .action { color: #fff; }
 .watermark-file { width: 194px; height: 170px; padding: 15px; border: 4px solid #fff; border-radius: 10px; background: #f7f4e9; transform: rotate(4deg); }
 .watermark-file span { display: block; height: 110px; background: linear-gradient(145deg, #f7ce74, #6f9ad9 50%, #304e89); }
 .watermark-file strong { display: block; margin-top: -58px; text-align: center; color: rgba(21, 79, 209, 0.5); transform: rotate(-18deg); }

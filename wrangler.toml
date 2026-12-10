@@ -11,6 +11,8 @@ keep_vars = true
 [vars]
 PINDOU_ORIGIN = "https://pindou-web-5mh.pages.dev"
 WATERMARK_ORIGIN = "https://watermark-web-35q.pages.dev"
+# 首次部署 dandan-convert 到 Cloudflare Pages 后，改成实际的 *.pages.dev（不要末尾 /）
+CONVERT_ORIGIN = "https://dandan-convert.pages.dev"
 CAPTION_ORIGIN = "https://dandan-caption.pages.dev"
 HOUSEKEEPING_ORIGIN = "https://housekeeping-admin-9x3.pages.dev"
 # 首次部署 OpenTrace 后，改成实际的 *.pages.dev（不要末尾 /）

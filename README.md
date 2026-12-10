@@ -18,6 +18,7 @@ npm run dev
 - `/dan-ui/*`：Worker 反代到 `dan-ui` 文档站（VitePress）
 - `/pindou/*`：Worker 反代到独立 `pindou-web`
 - `/watermark/*`：反代到 `dandan-watermark`
+- `/convert/*`：反代到 `dandan-convert`（需 COOP/COEP，ffmpeg.wasm）
 - `/caption/*`：反代到 `dandan-caption`
 - `/opentrace/*`：反代到 `opentrace-studio`
 - `/housekeeping/*`：反代到家政后台（不出现在首页；源码不在本仓库）
@@ -41,6 +42,7 @@ npm run dev
 |------|------|
 | `PINDOU_ORIGIN` | `https://pindou-web.pages.dev` |
 | `WATERMARK_ORIGIN` | `https://dandan-watermark.pages.dev` |
+| `CONVERT_ORIGIN` | `https://dandan-convert.pages.dev` |
 | `CAPTION_ORIGIN` | `https://dandan-caption.pages.dev` |
 | `HOUSEKEEPING_ORIGIN` | `https://housekeeping-admin.pages.dev` |
 | `OPENTRACE_ORIGIN` | `https://opentrace-studio.pages.dev` |
@@ -55,6 +57,15 @@ npm run dev
 3. 记下 `https://xxxx.pages.dev`，写入本仓库 `wrangler.toml` 的 `OPENTRACE_ORIGIN`  
 4. 部署本 Hub（`npx wrangler deploy`）  
 5. 验证：`https://dandanhub.vip/toolbox` 入口 → `https://dandanhub.vip/opentrace/`
+
+### 新增文件转换子站时
+
+1. Cloudflare Pages 连接 [dandan-convert](https://github.com/whr810012/dandan-convert)  
+2. Build：`npm install && npm run build`，Output：`dist`，Node：`20+`  
+3. 项目名建议 `dandan-convert`（得到 `https://dandan-convert.pages.dev`）  
+4. 确认 Vite `base` 为 `/convert/`  
+5. 写入本仓库 `wrangler.toml` 的 `CONVERT_ORIGIN`，再部署 Hub  
+6. 验证：`https://dandanhub.vip/convert/`
 
 ### 新增 dan-ui 文档站时
 
